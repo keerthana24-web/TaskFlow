@@ -118,6 +118,19 @@ Each task contains:
 - `status` – Pending, In Progress, or Completed
 - `dueDate` – Task deadline
 - `createdAt` and `updatedAt` – Automatically managed timestamps
+## Application Screenshots
+
+### Dashboard
+![TaskFlow Dashboard](screenshots/dashboard.png.png)
+
+### Create Task
+![Create Task](screenshots/create task.png.png)
+
+### Task List
+![Task List](screenshots/task list.png.png)
+
+### Search and Filters
+![Search and Filters](screenshots/task filter.png.png)
 
 ## Architecture
 
