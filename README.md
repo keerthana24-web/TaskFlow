@@ -44,6 +44,7 @@ TaskFlow/
 │   │   └── taskRoutes.js
 │   ├── server.js
 │   └── .env.example
+├── screenshots/
 ├── .gitignore
 └── README.md
 ```
@@ -89,7 +90,7 @@ The backend runs at `http://localhost:5000`.
 
 ### 3. Configure the frontend
 
-Open another terminal:
+Open another terminal from the TaskFlow root directory:
 
 ```bash
 cd client
@@ -118,19 +119,24 @@ Each task contains:
 - `status` – Pending, In Progress, or Completed
 - `dueDate` – Task deadline
 - `createdAt` and `updatedAt` – Automatically managed timestamps
+
 ## Application Screenshots
 
 ### Dashboard
+
 ![TaskFlow Dashboard](screenshots/dashboard.png.png)
 
 ### Create Task
-![Create Task](screenshots/create task.png.png)
+
+![Create Task](screenshots/create%20task.png.png)
 
 ### Task List
-![Task List](screenshots/task list.png.png)
+
+![Task List](screenshots/task%20list.png.png)
 
 ### Search and Filters
-![Search and Filters](screenshots/task filter.png.png)
+
+![Search and Filters](screenshots/task%20filter.png.png)
 
 ## Architecture
 
@@ -140,26 +146,48 @@ TaskFlow follows a three-layer MERN architecture:
 2. **Backend:** Express handles HTTP requests and routes them to controller functions.
 3. **Database:** Mongoose models interact with MongoDB Atlas to store and retrieve tasks.
 
-## Testing
+## Testing and Debugging
 
-The following manual API checks were performed:
+Manual API testing was performed using PowerShell's `Invoke-RestMethod`.
 
-- Retrieve tasks using GET.
-- Create a task using POST.
-- Verify that created tasks are returned by GET.
+The following test scenarios were executed:
 
-Further testing of update, delete, validation, and error scenarios is part of the remaining testing work.
+| Test Scenario | Observed Result |
+|---|---|
+| Retrieve all tasks (GET) | Successfully retrieved task documents from MongoDB |
+| Create a task (POST) | Task created with a generated MongoDB ID |
+| Update a task (PUT) | Task status updated successfully |
+| Delete a task (DELETE) | Task deleted successfully |
+| Create task without title | Required-field validation error returned |
+| Create task with invalid priority | Enum validation error returned |
+| Update using malformed task ID | Mongoose CastError returned |
+
+The created test task was also retrieved and subsequently deleted to verify database operations.
 
 ## Code0 AI-Assisted Development
 
-Code0 was used as an AI-assisted development tool during the project.
+Code0, a VS Code AI extension, was used during development to support project understanding, security review, and API testing.
 
-Documented activities:
+### Documented Code0 Activities
 
-1. **Architecture and Security Review:** Used Code0 to review the MERN architecture, CRUD implementation, database schema, error handling, and potential security issues.
-2. **CORS Security Improvement:** Used Code0 to restrict backend cross-origin requests to the local React development origin (`http://localhost:5173`). The change was syntax-checked.
+**1. Project Architecture and Security Review**
 
-Additional Code0 activities and their outcomes will be documented as they are completed.
+- Used Code0 to review the MERN architecture, CRUD implementation, database schema, error handling, and potential security issues.
+- Independently reviewed the findings and identified areas requiring improvement.
+- Outcome: Obtained a structured project review and identified security and maintainability improvements.
+
+**2. CORS Security Improvement**
+
+- Used Code0 to restrict backend cross-origin requests to the local React development origin (`http://localhost:5173`).
+- Independently checked the modified server code and ran a JavaScript syntax check.
+- Outcome: Restricted the development CORS configuration to the frontend origin.
+
+**3. REST API Test-Case Generation**
+
+- Used Code0 to generate a structured API testing checklist covering CRUD operations, missing fields, invalid values, malformed IDs, and database failures.
+- Independently executed GET, POST, PUT, DELETE, and selected validation scenarios using PowerShell.
+- Compared the observed API responses with the generated test expectations.
+- Outcome: Generated a 16-scenario testing checklist and successfully verified the main CRUD workflows and selected validation scenarios.
 
 ## Known Limitations
 
@@ -167,6 +195,7 @@ Additional Code0 activities and their outcomes will be documented as they are co
 - The backend currently uses a local development CORS origin.
 - The frontend API URL is configured for local development.
 - Automated test coverage is not yet implemented.
+- Invalid MongoDB IDs can expose raw Mongoose error messages.
 
 ## Future Improvements
 
